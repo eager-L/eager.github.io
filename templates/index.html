@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传处理系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <!-- 引入导航栏（新增代码） -->
+    {% include 'navbar.html' %}
+
+    <h1>日销表处理</h1>
+
+    <!-- 消息提示 -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          <ul style="margin: 0; padding-left: 20px;">
+            {% for message in messages %}
+              <li>{{ message }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="upload-container">
+        <form method="POST" enctype="multipart/form-data">
+            <!-- 日销数据（关键：从中提取日期） -->
+            <div class="file-input-group">
+                <label for="daily_data">1. 日销数据文件 <span style="color:#F54598;">*</span></label>
+                <input type="file" name="daily_data" id="daily_data" class="file-input" required>
+                <p class="important-note">
+                    重要：请确保日销数据文件名包含日期
+                </p>
+            </div>
+
+            <!-- 模板文件 -->
+            <div class="file-input-group">
+                <label for="model_table">2. 模板文件</label>
+                <input type="file" name="model_table" id="model_table" class="file-input" required>
+            </div>
+
+            <!-- 产品线文件 -->
+            <div class="file-input-group">
+                <label for="product_data">3. 产品线文件</label>
+                <input type="file" name="product_data" id="product_data" class="file-input" required>
+            </div>
+
+            <button type="submit" class="btn">上传并处理文件</button>
+            <p class="allowed-types">
+                允许上传的文件类型: xlsx, xls, csv
+            </p>
+        </form>
+    </div>
+
+    <!-- 处理结果 -->
+    {% if output_file %}
+    <div class="result-section">
+        <h2>处理完成！</h2>
+        <p>点击下方链接下载结果文件：</p>
+        <a href="{{ url_for('download_file', filename=output_file) }}" class="btn">
+            下载结果文件: {{ output_file }}
+        </a>
+    </div>
+    {% endif %}
+</body>
+</html>

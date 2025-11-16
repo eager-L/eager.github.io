@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统介绍 - 文件处理助手</title>
+    <!-- 复用原有CSS样式（保持页面风格统一） -->
+    <style>
+        /* 直接复制原index.html中的<style>标签内容，确保样式一致 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #F54598;
+            padding-bottom: 15px;
+        }
+        .intro-container {
+            background-color: #FFFCF4;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .section-title {
+            color: #F54598;
+            margin-top: 25px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #F54598;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- 引入导航栏（新增代码） -->
+    {% include 'navbar.html' %}
+
+    <h1>文件处理助手 - 介绍</h1>
+
+    <div class="intro-container">
+        <h2 class="section-title">1. 系统功能</h2>
+        <p>本系统是一款轻量级文件处理工具，主要用于自动化处理日销数据与产品线文件，核心功能包括：</p>
+        <ul>
+            <li>模板文件内部存储，无需重复上传</li>
+            <li>自动提取日销数据文件名中的日期信息</li>
+            <li>一键合并数据并生成标准化结果文件</li>
+            <li>支持模板文件随时更新，灵活适配业务需求</li>
+        </ul>
+
+        <h2 class="section-title">2. 使用流程</h2>
+        <ol>
+            <li><strong>模板管理</strong>：首次使用时上传模板文件，后续可随时更新</li>
+            <li><strong>数据上传</strong>：上传日销数据文件和产品线文件</li>
+            <li><strong>自动处理</strong>：系统自动合并数据并生成结果</li>
+            <li><strong>下载结果</strong>：获取处理后的标准化文件</li>
+        </ol>
+
+        <h2 class="section-title">3. 注意事项</h2>
+        <p>• 日销数据文件名需包含8位数字日期（如：12410377_20250121_全部渠道_商品明细.xlsx）</p>
+        <p>• 模板文件更新后，所有新处理任务将自动使用最新模板</p>
+        <p>• 支持的文件格式：Excel (.xlsx, .xls) 和 CSV (.csv)</p>
+    </div>
+
+    <!-- 返回主页面链接 -->
+    <a href="/" class="back-link">← 返回文件处理页面</a>
+</body>
+</html>
